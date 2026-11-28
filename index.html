@@ -135,49 +135,54 @@ button{font:inherit;color:inherit;background:none;border:0}
 .close{position:absolute;top:22px;right:22px;z-index:3;height:46px;padding:0 20px;border-radius:99px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;transition:transform .3s}
 .close:hover{transform:scale(1.06)}
 
-/* About */
+/* About: texto a la izquierda, tarjetas del equipo en abanico sobre círculo menta a la derecha */
 .about-top{display:flex;gap:18px;align-items:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--gris);height:46px}
 .about-top i{width:10px;height:10px;border-radius:50%;background:var(--coral)}
-.about{background:var(--hueso);color:var(--negro);overflow:auto;padding:22px var(--gap) var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
-.about .close{background:var(--negro);color:var(--hueso)}
-.about .about-top{padding:0 10px;color:var(--negro)}
-.bento{flex:1;min-height:520px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:1fr auto;gap:var(--gap)}
-.b{position:relative;overflow:hidden;border-radius:var(--r);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
-  opacity:0;transform:translateY(70px) scale(.95);transition:opacity .7s,transform 1.05s var(--ease)}
-.about.open .b{opacity:1;transform:none}
-.about.open .b:nth-child(2){transition-delay:.07s}.about.open .b:nth-child(3){transition-delay:.14s}
-.about.open .b:nth-child(4){transition-delay:.21s}.about.open .b:nth-child(5){transition-delay:.28s}.about.open .b:nth-child(6){transition-delay:.35s}
-.b-head{grid-column:1/3;grid-row:1/3;background:var(--arena);color:var(--negro)}
-.b-head h2{font-family:var(--clash);font-weight:600;font-size:clamp(34px,3.7vw,70px);line-height:.93;letter-spacing:-.005em}
-.b-head em{font-style:normal;color:var(--coral)}
-.b-head{justify-content:flex-start}
-.b-head .b-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:3.2vh;padding-top:2vh;padding-bottom:5vh}
-.b-head .b-intro p{font-size:clamp(18px,1.6vw,26px);line-height:1.45;font-weight:500;color:rgba(26,26,26,.82);max-width:none}
-.b-head .b-intro p + p{margin-top:.6em}
-.b-head .b-intro strong{color:var(--negro);font-weight:700}
-/* Quiénes somos: tres tarjetas con inicial grande (se puede reemplazar por foto) */
-.b-team{grid-column:3/5;grid-row:1;background:var(--menta);color:var(--negro)}
-.team{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;align-items:stretch}
-.team li{background:var(--hueso);border-radius:18px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:12px;
-  transition:transform .5s var(--ease)}
-.team li:nth-child(1){transform:rotate(-2deg)} .team li:nth-child(3){transform:rotate(2deg)}
-.team li:hover{transform:translateY(-6px) rotate(0)}
-.t-pic{flex:1;min-height:80px;border-radius:12px;display:grid;place-items:center;overflow:hidden;
-  font-family:var(--clash);font-weight:600;font-size:clamp(56px,5.4vw,104px);line-height:1}
+.about{background:var(--hueso);color:var(--negro);overflow:auto;padding:22px var(--gap) var(--gap);display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
+.about .close{background:var(--negro);color:var(--hueso);box-shadow:0 5px 0 var(--coral)}
+.about .about-top{padding:0 10px;color:var(--negro);gap:clamp(16px,2vw,30px)}
+.about-top img{height:34px;width:auto}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .7s,transform 1.05s var(--ease)}
+.about.open .rv{opacity:1;transform:none}
+.ab-main{flex:1;min-height:0;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,80px);align-items:center;padding:0 10px}
+.ab-label{font-size:clamp(10px,.8vw,13px);letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.ab-text h2{font-family:var(--clash);font-weight:600;font-size:clamp(40px,4.7vw,92px);line-height:.98;letter-spacing:-.01em;margin:clamp(14px,2.6vh,32px) 0 clamp(18px,3vh,36px)}
+.ab-pill{display:inline-block;background:var(--coral);color:var(--negro);padding:.05em .3em .01em;margin:.06em 0 0 -.06em;border-radius:99px;transform:rotate(-2.5deg);letter-spacing:-.04em;font-weight:700}
+.ab-text p{font-size:clamp(15px,1.2vw,21px);line-height:1.55;font-weight:500;max-width:38em}
+.ab-text p+p{margin-top:.9em}
+.ab-text strong{font-weight:700}
+.ab-team{align-self:stretch;display:flex;flex-direction:column;padding-top:clamp(0px,3vh,40px)}
+.ab-stage{position:relative;flex:1;min-height:0;container-type:size;display:flex;justify-content:center;align-items:flex-start;padding-top:clamp(24px,4.5vh,56px)}
+.ab-stage::before{content:'';position:absolute;left:50%;top:clamp(10px,2vh,24px);width:min(74cqw,calc(100cqh - 20px));aspect-ratio:1;border-radius:50%;background:var(--menta);transform:translateX(-50%)}
+.team{position:relative;list-style:none;display:flex;justify-content:center;width:100%}
+.team li{position:relative;width:min(33%,46cqh);background:#F7F7F2;border:2px solid var(--negro);border-radius:22px;padding:12px 12px 20px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 7px 0 var(--negro);transition:transform .9s var(--ease)}
+.team li:nth-child(1){transform:rotate(-10deg) translateY(9%);margin-right:-1%}
+.team li:nth-child(2){z-index:2;transform:translateY(-3%)}
+.team li:nth-child(3)>div:last-child{padding-left:9%}
+.team li:nth-child(3){transform:rotate(10deg) translateY(9%);margin-left:-1%}
+.about.open .team li{transition-delay:.25s}
+.about:not(.open) .team li{transform:translateY(20%)}
+.team li:hover{z-index:3;transition-delay:0s}
+.team li:nth-child(1):hover{transform:rotate(-5deg) translateY(4%)}
+.team li:nth-child(2):hover{transform:translateY(-8%)}
+.team li:nth-child(3):hover{transform:rotate(5deg) translateY(4%)}
+.t-pic{aspect-ratio:1/.92;border-radius:15px;display:grid;place-items:center;overflow:hidden;font-family:var(--clash);font-weight:600;font-size:clamp(56px,6.6vw,150px);line-height:1}
 .team li:nth-child(1) .t-pic{background:var(--coral);color:var(--hueso)}
 .team li:nth-child(2) .t-pic{background:var(--negro);color:var(--menta)}
 .team li:nth-child(3) .t-pic{background:var(--arena);color:var(--negro)}
 .t-pic img{width:100%;height:100%;object-fit:cover}
-.t-name{font-family:var(--clash);font-weight:600;font-size:clamp(20px,1.7vw,30px);line-height:1}
-.t-role{display:block;margin-top:5px;font-size:12px;line-height:1.3;font-weight:500;opacity:.75}
-/* Qué hacemos: franja negra chica, servicios separados por barras */
-.b-doing{grid-column:3/5;grid-row:2;background:var(--negro);color:var(--hueso);padding:18px 26px;gap:10px;justify-content:center}
-.doing{font-family:var(--clash);font-weight:500;font-size:clamp(16px,1.3vw,22px);line-height:1.45;cursor:default}
-.doing i{font-style:normal;color:var(--coral);padding:0 .45em}
+.t-name{font-family:var(--clash);font-weight:600;font-size:clamp(18px,1.6vw,30px);line-height:1;padding:0 4px}
+.t-role{display:block;margin-top:6px;font-size:clamp(11px,.85vw,14px);line-height:1.35;font-weight:500;opacity:.75}
+/* Qué hacemos: barra negra con servicios en pastillas */
+.ab-doing{flex:none;display:flex;align-items:center;gap:12px;background:var(--negro);color:var(--hueso);border-radius:99px;padding:12px 16px 12px clamp(22px,2.4vw,40px)}
+.ab-doing .ab-label{color:var(--arena);font-weight:600;margin-right:clamp(6px,1vw,18px);white-space:nowrap}
+.ab-doing ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.ab-doing li{font-family:var(--clash);font-weight:500;font-size:clamp(14px,1.15vw,21px);padding:.42em 1em;border:1.5px solid rgba(233,234,228,.28);border-radius:99px;cursor:default;transition:background .3s,color .3s,border-color .3s}
+.ab-doing li:hover{background:var(--hueso);color:var(--negro);border-color:var(--hueso)}
 .marquee-label{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 24px;background:var(--coral);color:var(--hueso);
-  border-radius:var(--r);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;position:relative;z-index:1;white-space:nowrap}
-.b-label{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
-.marquee{flex:none;height:64px;border-radius:var(--r);background:var(--negro);overflow:hidden;display:flex;align-items:center;
+  border-radius:99px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;position:relative;z-index:1;white-space:nowrap}
+.marquee{flex:none;height:64px;border-radius:99px;padding:8px;background:var(--negro);overflow:hidden;display:flex;align-items:center;
   opacity:0;transition:opacity .8s .5s}
 .about.open .marquee{opacity:1}
 .marquee-track{display:flex;flex:none;white-space:nowrap;animation:marq 28s linear infinite}
@@ -273,22 +278,27 @@ button{font:inherit;color:inherit;background:none;border:0}
   .card{top:22%;height:56%}
   .contact{padding:22px 22px 40px}
   .about{padding:16px 12px 12px}
-  .bento{display:flex;flex-direction:column;min-height:0;flex:none}
-  .b{min-height:190px}
-  .b-doing{min-height:0;padding:9px 14px;gap:3px}
-  .b-doing .b-label{font-size:8px}
-  .doing{font-size:11px;line-height:1.45}
-  .marquee{height:44px}
-  .marquee-label{padding:0 9px;font-size:7px;letter-spacing:.1em}
+  .about .about-top{padding-right:120px;font-size:9px;gap:12px}
+  .about-top img{height:24px}
+  .ab-main{grid-template-columns:1fr;gap:10px;flex:none;padding:0 4px;margin-top:12px}
+  .ab-label{font-size:9px;letter-spacing:.18em;line-height:1.6}
+  .ab-text h2{font-size:clamp(32px,10vw,46px);margin:12px 0 16px}
+  .ab-text p{font-size:15px}
+  .ab-team{padding-top:6px}
+  .ab-stage{flex:none;height:84vw;padding-top:7vw}
+  .ab-stage::before{top:2vw;width:min(76cqw,calc(100cqh - 8px))}
+  .team li{width:32%;padding:6px 6px 10px;border-radius:13px;gap:8px;border-width:1.5px;box-shadow:0 4px 0 var(--negro)}
+  .t-pic{font-size:44px;border-radius:9px}
+  .t-name{font-size:15px;padding:0 2px}
+  .t-role{font-size:9.5px;margin-top:4px}
+  .ab-doing{flex-wrap:wrap;border-radius:20px;padding:10px 10px 11px;gap:7px}
+  .ab-doing .ab-label{width:100%;font-size:8px;margin:0 0 0 4px}
+  .ab-doing ul{gap:5px}
+  .ab-doing li{font-size:12px;padding:.38em .85em;border-width:1px}
+  .marquee{height:44px;padding:5px}
+  .marquee-label{padding:0 10px;font-size:7px;letter-spacing:.1em}
   .marquee-track span{font-size:13px;gap:14px;padding-left:14px}
   .marquee-track span::after{width:7px;height:7px}
-  .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-  .team li{padding:10px 9px 14px;gap:9px}
-  .t-pic{flex:none;height:84px;min-height:0}
-  .t-name{font-size:16px}
-  .t-role{font-size:11px}
-  .b-head .b-label span:last-child{display:none}
-  .about .about-top{padding-right:130px;font-size:10px}
   .options{grid-template-columns:1fr}
   .option{min-height:150px}
   .mail-form{grid-template-columns:1fr;padding:18px 16px;gap:10px}
@@ -348,32 +358,30 @@ button{font:inherit;color:inherit;background:none;border:0}
 <!-- ABOUT -->
 <section class="overlay about" id="about" aria-label="Nosotros">
   <button class="close" data-close>Cerrar ✕</button>
-  <div class="about-top"><i></i>Nosotros · UN MONTÓN 2027</div>
-  <div class="bento">
-    <article class="b b-head">
-      <div class="b-label"><span>UN MONTÓN</span><span>Productora audiovisual · Buenos Aires</span></div>
-      <div class="b-body">
-        <h2>Ya no hacemos<br>solo contenido:<br>hacemos <em>UN MONTÓN.</em></h2>
-        <div class="b-intro">
-          <p>Somos una productora audiovisual de Buenos Aires con <strong>más de 10 años de experiencia.</strong> Nos renovamos para dar un paso adelante, con un equipo joven, ideas nuevas y las ganas de asumir grandes desafíos.</p>
-          <p>Cada proyecto es único: <strong>lo pensamos con vos, de principio a fin.</strong></p>
-        </div>
-      </div>
-    </article>
-    <article class="b b-team">
-      <div class="b-label"><span>Quiénes somos</span></div>
+<div class="about-top"><img src="assets/logo-negro.png" alt="UN MONTÓN">Nosotros · UN MONTÓN 2027</div>
+<div class="ab-main">
+  <div class="ab-text rv">
+    <div class="ab-label">UN MONTÓN · Productora audiovisual · Buenos Aires</div>
+    <h2>Ya no hacemos<br>solo contenido:<br>hacemos<br><span class="ab-pill">UN MONTÓN.</span></h2>
+    <p>Somos una productora audiovisual de Buenos Aires con <strong>más de 10 años de experiencia.</strong> Nos renovamos para dar un paso adelante, con un equipo joven, ideas nuevas y las ganas de asumir grandes desafíos.</p>
+    <p>Cada proyecto es único: <strong>lo pensamos con vos, de principio a fin.</strong></p>
+  </div>
+  <div class="ab-team rv" style="transition-delay:.12s">
+    <div class="ab-label">Quiénes somos</div>
+    <div class="ab-stage">
       <!-- Para usar fotos: reemplazar la letra por <img src="assets/josefina.jpg" alt="Josefina"> -->
       <ul class="team">
         <li><div class="t-pic">J</div><div><div class="t-name">Josefina</div><span class="t-role">Producción</span></div></li>
         <li><div class="t-pic">R</div><div><div class="t-name">Román</div><span class="t-role">Dirección de fotografía y área técnica</span></div></li>
         <li><div class="t-pic">L</div><div><div class="t-name">Lucas</div><span class="t-role">Desarrollo comercial y producción</span></div></li>
       </ul>
-    </article>
-    <article class="b b-doing">
-      <div class="b-label"><span>Qué hacemos</span></div>
-      <p class="doing">Comerciales<i>/</i><wbr>Videoclips<i>/</i><wbr>Aftermovies<i>/</i><wbr>Contenido para redes<i>/</i><wbr>Documentales y corporativos<i>/</i><wbr>Postproducción</p>
-    </article>
+    </div>
   </div>
+</div>
+<div class="ab-doing rv" style="transition-delay:.24s">
+  <span class="ab-label">Qué hacemos</span>
+  <ul><li>Comerciales</li><li>Videoclips</li><li>Aftermovies</li><li>Contenido para redes</li><li>Documentales y corporativos</li><li>Postproducción</li></ul>
+</div>
   <div class="marquee" aria-label="Confían en nosotros">
     <span class="marquee-label">Confían en nosotros</span>
     <div class="marquee-track">
