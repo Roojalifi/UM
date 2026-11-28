@@ -625,7 +625,10 @@ mailForm.addEventListener('submit',async e=>{
     if(!r.ok||j.success===false||j.success==='false') throw new Error(j.message||'error');
     mailForm.reset(); mailForm.classList.add('sent');
   }catch(err){
-    mfStatus.textContent='No se pudo enviar. Probá de nuevo en un momento.';
+    console.warn('FormSubmit:',err.message);
+    mfStatus.textContent=/activ/i.test(err.message)
+      ? 'Falta activar el formulario: revisá '+CONTACT.email+' y tocá “Activate Form”.'
+      : 'No se pudo enviar. Escribinos directo a '+CONTACT.email+'.';
   }finally{mfSend.disabled=false}
 });
 
