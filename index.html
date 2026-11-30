@@ -86,8 +86,8 @@ button{font:inherit;color:inherit;background:none;border:0}
 .h-logo{display:block;color:var(--negro);text-decoration:none}
 .h-logo img{width:min(100%,30vw,40vh);height:auto;transition:transform .6s var(--ease)}
 .h-logo:hover img{transform:rotate(-2deg) scale(1.02)}
-.h-tag{margin-top:2vh;font-size:clamp(10px,.85vw,14px);letter-spacing:.32em;text-transform:uppercase;font-weight:500}
-.h-sub{display:block;margin-top:.8em;letter-spacing:.2em;opacity:.65}
+.h-tag{width:min(100%,30vw,40vh);margin-top:2vh;text-align:center;font-size:clamp(10px,.85vw,14px);letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;font-weight:500}
+.h-sub{display:block;margin-top:.7em;opacity:.65}
 .h-mid{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0}
 .h-mid img{max-width:100%;max-height:100%;width:auto;height:auto;transform-origin:50% 100%;will-change:transform}
 .h-nav{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.4vh,16px);padding-bottom:8px}
@@ -140,6 +140,9 @@ button{font:inherit;color:inherit;background:none;border:0}
 .footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:0 6px;color:var(--negro)}
 .footer a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
 .footer a:hover{border-color:currentColor}
+.f-mid{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.f-tag{font-weight:700}
+.f-hint{opacity:.6}
 .social{display:flex;align-items:center;gap:12px}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
 .footer a.ig{display:flex;align-items:center;gap:10px;border:0;padding:5px 14px 5px 5px;border-radius:99px;background:var(--negro);color:var(--hueso);transition:background .35s,transform .35s}
@@ -282,7 +285,7 @@ button{font:inherit;color:inherit;background:none;border:0}
   .h-left{display:contents}
   .h-logo{grid-area:logo}
   .h-logo img{width:100%}
-  .h-tag{grid-area:tag;align-self:start;margin:0;font-size:8px;letter-spacing:.18em;line-height:1.5}
+  .h-tag{grid-area:tag;align-self:start;width:auto;margin:0;font-size:8px;letter-spacing:.18em;text-indent:.18em;line-height:1.5}
   .header .h-logo{align-self:end;padding-bottom:6px}
   .h-mid{grid-area:girl}
   .h-mid img{max-height:32vw}
@@ -317,6 +320,9 @@ button{font:inherit;color:inherit;background:none;border:0}
   .mf-send{height:48px;font-size:18px}
   .next{width:58px;height:58px;right:18px;bottom:16px}
   .footer .hide-m{display:none}
+  .footer{flex-wrap:wrap;row-gap:10px}
+  .f-mid{order:-1;width:100%}
+  .f-tag{font-size:9px;letter-spacing:.08em;white-space:nowrap}
 }
 /* teléfono acostado o pantallas muy bajas: se puede bajar y no se corta nada */
 @media (max-height:520px) and (orientation:landscape){
@@ -343,7 +349,7 @@ button{font:inherit;color:inherit;background:none;border:0}
     <h1 class="sr-only">UN MONTÓN, productora audiovisual de Buenos Aires</h1>
     <div class="h-left">
       <a class="h-logo" href="#" aria-label="UN MONTÓN – inicio"><img src="assets/logo-negro.png" alt="UN MONTÓN" width="1200" height="522"></a>
-      <div class="h-tag">UN MONTÓN — Productora audiovisual<span class="h-sub">Comerciales · Videoclips · Contenido para marcas</span></div>
+      <div class="h-tag">UN MONTÓN<span class="h-sub">Productora audiovisual</span></div>
     </div>
     <div class="h-mid"><img id="heroGirl" src="assets/portada-chica.png" alt="Chica con la remera de UN MONTÓN" width="640" height="436" fetchpriority="high"></div>
     <nav class="h-nav">
@@ -362,7 +368,7 @@ button{font:inherit;color:inherit;background:none;border:0}
 
   <footer class="footer">
     <a href="mailto:hola@unmonton.com">hola@unmonton.com</a>
-    <span class="hide-m">Arrastrá · Scrolleá · Mirá</span>
+    <div class="f-mid"><span class="f-tag">Comerciales · Videoclips · Contenido para marcas</span><span class="f-hint hide-m">Arrastrá · Scrolleá · Mirá</span></div>
     <div class="social">
       <span class="dots hide-m"><i style="background:var(--coral)"></i><i style="background:var(--arena)"></i><i style="background:var(--menta)"></i></span>
       <a class="ig" href="https://www.instagram.com/unmontoncontenidos/" target="_blank" rel="noopener" aria-label="Instagram de UN MONTÓN">
